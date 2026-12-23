@@ -1,3 +1,16 @@
+@props(['title' => null, 'profile' => null])
+@php
+    $pName = $profile['name'] ?? 'Tamara Hanum Ulinnuha, S.T.';
+    $pShort = strtolower(str_replace(' ', '.', $profile['short_name'] ?? 'tamara.hanum'));
+    $pRole = $profile['role'] ?? 'Industrial Engineer & Production Specialist';
+    $pLocation = $profile['location'] ?? 'Temanggung, Central Java, Indonesia';
+    $pEmail = $profile['email'] ?? 'tamarahanumu@gmail.com';
+    $pLinkedin = $profile['linkedin'] ?? 'https://www.linkedin.com/in/tamarahu';
+    $pWhatsapp = $profile['whatsapp'] ?? 'https://wa.me/6282234221320';
+    $pPortfolio = $profile['portfolio'] ?? 'https://canva.link/portofolio-tamara-hanum-u';
+    $pAvatar = $profile['avatar'] ?? asset('images/tamara_portrait.jpg');
+    $pFooterSubtitle = $profile['footer_subtitle'] ?? 'Industrial Engineering & Operations Specialist · UII Alumna · Temanggung, Central Java, Indonesia';
+@endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
 <head>
@@ -14,22 +27,22 @@
         }
     </script>
 
-    <title>{{ $title ?? 'Tamara Hanum Ulinnuha, S.T. | Industrial Engineer & Production Specialist' }}</title>
-    <meta name="description" content="Portfolio of Tamara Hanum Ulinnuha, S.T. - Industrial Engineering graduate from Universitas Islam Indonesia. Management Trainee – Production at PT Shoenary Javanesia Inc (KMK Group). Specializing in Production Planning, Line Balancing, and Lean Manufacturing.">
-    <meta name="author" content="Tamara Hanum Ulinnuha">
+    <title>{{ $title ?? ($pName . ' | ' . $pRole) }}</title>
+    <meta name="description" content="{{ $profile['summary'] ?? 'Portfolio of ' . $pName }}">
+    <meta name="author" content="{{ $pName }}">
 
     <!-- Open Graph / WhatsApp / Facebook / LinkedIn -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://canva.link/portofolio-tamara-hanum-u">
-    <meta property="og:title" content="Tamara Hanum Ulinnuha, S.T. | Industrial Engineer & Production Specialist">
-    <meta property="og:description" content="Industrial Engineering graduate from UII (GPA 3.80/4.00). Management Trainee – Production at PT Shoenary Javanesia Inc (KMK Group). Proficient in Lean Manufacturing, VSM, Kaizen, SPC, and SAP.">
-    <meta property="og:image" content="{{ asset('images/tamara_portrait.jpg') }}">
+    <meta property="og:url" content="{{ $pPortfolio }}">
+    <meta property="og:title" content="{{ $pName }} | {{ $pRole }}">
+    <meta property="og:description" content="{{ $profile['tagline'] ?? $pRole }}">
+    <meta property="og:image" content="{{ $pAvatar }}">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Tamara Hanum Ulinnuha, S.T. | Industrial Engineer">
-    <meta name="twitter:description" content="Production Engineering, Line Balancing, and Lean Manufacturing Specialist.">
-    <meta name="twitter:image" content="{{ asset('images/tamara_portrait.jpg') }}">
+    <meta name="twitter:title" content="{{ $pName }} | {{ $pRole }}">
+    <meta name="twitter:description" content="{{ $profile['tagline'] ?? $pRole }}">
+    <meta name="twitter:image" content="{{ $pAvatar }}">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="{{ asset('images/logo-thu-white.png') }}">
@@ -118,7 +131,7 @@
         <!-- Bottom: Ultra-thin Progress Line & Status -->
         <div class="space-y-3">
             <div class="flex justify-between items-center font-mono text-[11px] text-slate-500">
-                <span>TAMARA HANUM ULINNUHA, S.T.</span>
+                <span>{{ strtoupper($pName) }}</span>
                 <span class="text-emerald-400" x-text="progress === 100 ? 'READY' : 'INITIALIZING...'"></span>
             </div>
             <div class="w-full h-[2px] bg-slate-800/80 rounded-full overflow-hidden">
@@ -130,23 +143,23 @@
 
     <!-- Fixed Left Sidebar: Social Links (Desktop) -->
     <div class="fixed bottom-0 left-6 lg:left-12 hidden md:flex flex-col items-center gap-6 z-40">
-        <a href="https://www.linkedin.com/in/tamarahu" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400 hover:-translate-y-1 transition-all" aria-label="LinkedIn">
+        <a href="{{ $pLinkedin }}" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400 hover:-translate-y-1 transition-all" aria-label="LinkedIn">
             <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
                 <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
             </svg>
         </a>
-        <a href="https://canva.link/portofolio-tamara-hanum-u" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400 hover:-translate-y-1 transition-all" aria-label="Canva Portfolio">
+        <a href="{{ $pPortfolio }}" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400 hover:-translate-y-1 transition-all" aria-label="Canva Portfolio">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
             </svg>
         </a>
-        <a href="https://wa.me/6282234221320" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400 hover:-translate-y-1 transition-all" aria-label="WhatsApp">
+        <a href="{{ $pWhatsapp }}" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400 hover:-translate-y-1 transition-all" aria-label="WhatsApp">
             <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
                 <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
             </svg>
         </a>
-        <a href="mailto:tamarahanumu@gmail.com" class="text-slate-500 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400 hover:-translate-y-1 transition-all" aria-label="Email">
+        <a href="mailto:{{ $pEmail }}" class="text-slate-500 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400 hover:-translate-y-1 transition-all" aria-label="Email">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
             </svg>
@@ -157,7 +170,7 @@
     <!-- Fixed Right Sidebar: Location Text (Desktop) -->
     <div class="fixed bottom-0 right-6 lg:right-12 hidden md:flex flex-col items-center gap-6 z-40">
         <div class="font-mono text-xs text-slate-500 dark:text-slate-400 tracking-wider hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors [writing-mode:vertical-rl] select-none">
-            📍 Temanggung, Central Java, Indonesia
+            📍 {{ $pLocation }}
         </div>
         <div class="w-[1px] h-24 bg-slate-300 dark:bg-slate-700"></div>
     </div>
@@ -174,7 +187,7 @@
                         <img src="{{ asset('images/logo-thu-dark.png') }}" alt="THU Logo" class="h-full w-full object-contain block dark:hidden transition-transform duration-200 group-hover:scale-110">
                     </div>
                     <div class="flex items-center gap-1 font-bold text-slate-900 dark:text-white">
-                        <span>tamara.hanum</span>
+                        <span>{{ $pShort }}</span>
                         <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse ml-0.5"></span>
                     </div>
                 </a>
@@ -188,12 +201,18 @@
                     <a href="#contact" class="whitespace-nowrap hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Contact</a>
 
                     <!-- Resume / Portfolio Button -->
-                    <a href="https://canva.link/portofolio-tamara-hanum-u" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg border border-emerald-600 dark:border-emerald-400 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white dark:hover:bg-emerald-500 dark:hover:text-white transition-all font-semibold flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                    <a href="{{ $pPortfolio }}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg border border-emerald-600 dark:border-emerald-400 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white dark:hover:bg-emerald-500 dark:hover:text-white transition-all font-semibold flex items-center gap-1.5 whitespace-nowrap shrink-0">
                         <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
                         </svg>
                         <span>Canva Portfolio ↗</span>
                     </a>
+
+                    @auth
+                        <a href="{{ route('admin.dashboard') }}" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold whitespace-nowrap shrink-0 transition-colors">
+                            Dashboard
+                        </a>
+                    @endauth
 
                     <!-- Dark/Light Theme Toggle -->
                     <button @click="toggleTheme()" 
@@ -242,10 +261,15 @@
             <a @click="mobileMenuOpen = false" href="#projects" class="block py-1 hover:text-emerald-600 dark:hover:text-emerald-400">Projects</a>
             <a @click="mobileMenuOpen = false" href="#education" class="block py-1 hover:text-emerald-600 dark:hover:text-emerald-400">Education & Certifications</a>
             <a @click="mobileMenuOpen = false" href="#contact" class="block py-1 hover:text-emerald-600 dark:hover:text-emerald-400">Contact</a>
-            <div class="pt-2">
-                <a @click="mobileMenuOpen = false" href="https://canva.link/portofolio-tamara-hanum-u" target="_blank" rel="noopener noreferrer" class="block text-center py-2.5 rounded-lg border border-emerald-600 dark:border-emerald-400 text-emerald-600 dark:text-emerald-400 font-semibold">
+            <div class="pt-2 space-y-2">
+                <a @click="mobileMenuOpen = false" href="{{ $pPortfolio }}" target="_blank" rel="noopener noreferrer" class="block text-center py-2.5 rounded-lg border border-emerald-600 dark:border-emerald-400 text-emerald-600 dark:text-emerald-400 font-semibold">
                     📂 View Canva Portfolio ↗
                 </a>
+                @auth
+                    <a @click="mobileMenuOpen = false" href="{{ route('admin.dashboard') }}" class="block text-center py-2.5 rounded-lg bg-emerald-600 text-white font-semibold">
+                        Admin Dashboard
+                    </a>
+                @endauth
             </div>
         </div>
     </header>
@@ -266,8 +290,15 @@
 
     <!-- Footer -->
     <footer class="py-12 border-t border-slate-200 dark:border-slate-800 text-center font-mono text-xs text-slate-500 dark:text-slate-400 space-y-2">
-        <p>⚙️ Designed for <span class="text-slate-800 dark:text-slate-200 font-semibold">Tamara Hanum Ulinnuha, S.T.</span></p>
-        <p>Industrial Engineering & Operations Specialist · UII Alumna · Temanggung, Central Java, Indonesia</p>
+        <p>⚙️ Designed for <span class="text-slate-800 dark:text-slate-200 font-semibold">{{ $pName }}</span></p>
+        <p>{{ $pFooterSubtitle }}</p>
+        <p class="pt-2">
+            @auth
+                <a href="{{ route('admin.dashboard') }}" class="text-emerald-600 dark:text-emerald-400 hover:underline">Admin Dashboard</a>
+            @else
+                <a href="{{ route('login') }}" class="text-slate-400 hover:text-emerald-500 transition-colors">Owner Login</a>
+            @endauth
+        </p>
     </footer>
 
 </body>

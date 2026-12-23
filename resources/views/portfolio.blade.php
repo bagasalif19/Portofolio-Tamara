@@ -1,4 +1,4 @@
-<x-layouts.app>
+<x-layouts.app :profile="$profile">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16 space-y-24">
 
         <!-- HERO SECTION -->
@@ -422,7 +422,7 @@
                             <div>
                                 <p class="text-[10px] text-slate-400 uppercase">LinkedIn</p>
                                 <a href="{{ $profile['linkedin'] }}" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-900 dark:text-white hover:text-emerald-500">
-                                    linkedin.com/in/tamarahu
+                                    {{ preg_replace('#^https?://(www\.)?#', '', $profile['linkedin']) }}
                                 </a>
                             </div>
                             <a href="{{ $profile['linkedin'] }}" target="_blank" rel="noopener noreferrer" class="text-emerald-600 dark:text-emerald-400 text-xs hover:underline">
@@ -435,7 +435,7 @@
                             <div>
                                 <p class="text-[10px] text-slate-400 uppercase">Canva Portfolio</p>
                                 <a href="{{ $profile['portfolio'] }}" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-900 dark:text-white hover:text-emerald-500">
-                                    canva.link/portofolio-tamara-hanum-u
+                                    {{ preg_replace('#^https?://(www\.)?#', '', $profile['portfolio']) }}
                                 </a>
                             </div>
                             <a href="{{ $profile['portfolio'] }}" target="_blank" rel="noopener noreferrer" class="text-emerald-600 dark:text-emerald-400 text-xs hover:underline">

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use Database\Seeders\PortfolioSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -14,6 +15,10 @@ class PortfolioTest extends TestCase
      */
     public function test_portfolio_page_loads_successfully(): void
     {
+        $this->seed(PortfolioSeeder::class);
+
+        $this->seed(PortfolioSeeder::class);
+
         $response = $this->get(route('portfolio.index'));
 
         $response->assertStatus(200);
