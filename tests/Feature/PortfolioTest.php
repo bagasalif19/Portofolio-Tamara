@@ -59,4 +59,27 @@ class PortfolioTest extends TestCase
         $response->assertSessionHasErrors(['name', 'email', 'message']);
         $this->assertDatabaseCount('contact_messages', 0);
     }
+
+    /**
+     * Test contact message JSON submission (used by Alpine.js fetch) saves to database.
+     */
+    public function test_contact_message_can_be_submitted_via_json_fetch(): void
+    {
+        $response = $this->postJson(route('portfolio.contact'), [
+            'name' => 'Bagas Test',
+            'email' => 'bagas@example.com',
+            'subject' => 'Via WhatsApp',
+            'message' => 'Halo tes',
+        ]);
+
+        $response->assertOk()
+            ->assertJson(['success' => true]);
+
+        $this->assertDatabaseHas('contact_messages', [
+            'name' => 'Bagas Test',
+            'email' => 'bagas@example.com',
+            'subject' => 'Via WhatsApp',
+            'message' => 'Halo tes',
+        ]);
+    }
 }

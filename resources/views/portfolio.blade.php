@@ -493,6 +493,10 @@
                                 this.error = 'Please fill in Name, Email, and Message.';
                                 return false;
                             }
+                            if (this.message.trim().length < 3) {
+                                this.error = 'Message must be at least 3 characters.';
+                                return false;
+                            }
                             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
                             if (!emailRegex.test(this.email.trim())) {
                                 this.error = 'Please enter a valid email address.';
@@ -502,19 +506,22 @@
                             return true;
                         },
 
-                        async logToDatabase() {
+                        async logToDatabase(channel) {
                             try {
-                                fetch('{{ route('portfolio.contact') }}', {
+                                await fetch('{{ route('portfolio.contact') }}', {
                                     method: 'POST',
+                                    keepalive: true,
+                                    credentials: 'same-origin',
                                     headers: {
                                         'Content-Type': 'application/json',
                                         'X-CSRF-TOKEN': '{{ csrf_token() }}',
                                         'Accept': 'application/json'
                                     },
                                     body: JSON.stringify({
-                                        name: this.name,
-                                        email: this.email,
-                                        message: this.message
+                                        name: this.name.trim(),
+                                        email: this.email.trim(),
+                                        subject: `Via ${channel}`,
+                                        message: this.message.trim()
                                     })
                                 });
                             } catch (e) {
@@ -524,19 +531,19 @@
 
                         sendWhatsApp() {
                             if (!this.validate()) return;
-                            this.logToDatabase();
+                            this.logToDatabase('WhatsApp');
                             this.successNotice = true;
-                            const text = `Hello Tamara Hanum,\n\nName: ${this.name}\nEmail: ${this.email}\n\nMessage:\n${this.message}\n\n(Sent via Tamara Hanum Portfolio Website)`;
+                            const text = `Hello {{ $profile['short_name'] }},\n\nName: ${this.name}\nEmail: ${this.email}\n\nMessage:\n${this.message}\n\n(Sent via Portfolio Website)`;
                             const url = `https://wa.me/{{ $profile['phone_digits'] }}?text=${encodeURIComponent(text)}`;
                             window.open(url, '_blank');
                         },
 
-                        sendEmail() {
+                        async sendEmail() {
                             if (!this.validate()) return;
-                            this.logToDatabase();
+                            await this.logToDatabase('Email');
                             this.successNotice = true;
                             const subject = `Portfolio Inquiry from ${this.name}`;
-                            const body = `Hello Tamara Hanum,\n\nName: ${this.name}\nEmail: ${this.email}\n\nMessage:\n${this.message}\n\n---\nSent via Tamara Hanum Portfolio Website`;
+                            const body = `Hello {{ $profile['short_name'] }},\n\nName: ${this.name}\nEmail: ${this.email}\n\nMessage:\n${this.message}\n\n---\nSent via Portfolio Website`;
                             const mailtoUrl = `mailto:{{ $profile['email'] }}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
                             window.location.href = mailtoUrl;
                         }
