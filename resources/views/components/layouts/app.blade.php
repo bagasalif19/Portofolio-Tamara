@@ -8,6 +8,7 @@
     $pLinkedin = $profile['linkedin'] ?? 'https://www.linkedin.com/in/tamarahu';
     $pWhatsapp = $profile['whatsapp'] ?? 'https://wa.me/6282234221320';
     $pPortfolio = $profile['portfolio'] ?? 'https://canva.link/portofolio-tamara-hanum-u';
+    $pCvUrl = $profile['cv_url'] ?? null;
     $pAvatar = $profile['avatar'] ?? asset('images/tamara_portrait.jpg');
     $pFooterSubtitle = $profile['footer_subtitle'] ?? 'Industrial Engineering & Operations Specialist · UII Alumna · Temanggung, Central Java, Indonesia';
 @endphp
@@ -193,23 +194,32 @@
                 </a>
 
                 <!-- Desktop Nav -->
-                <nav class="hidden md:flex items-center gap-5 lg:gap-8 font-mono text-xs text-slate-700 dark:text-slate-300">
+                <nav class="hidden md:flex items-center gap-4 lg:gap-6 font-mono text-xs text-slate-700 dark:text-slate-300">
                     <a href="#about" class="whitespace-nowrap hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">About</a>
                     <a href="#experience" class="whitespace-nowrap hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Experience</a>
                     <a href="#projects" class="whitespace-nowrap hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Projects</a>
-                    <a href="#education" class="whitespace-nowrap hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Education & Certifications</a>
+                    <a href="#education" class="whitespace-nowrap hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Education</a>
                     <a href="#contact" class="whitespace-nowrap hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Contact</a>
 
                     <!-- Resume / Portfolio Button -->
-                    <a href="{{ $pPortfolio }}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg border border-emerald-600 dark:border-emerald-400 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white dark:hover:bg-emerald-500 dark:hover:text-white transition-all font-semibold flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                    <a href="{{ $pPortfolio }}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg border border-emerald-600 dark:border-emerald-400 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-600 hover:text-white dark:hover:bg-emerald-500 dark:hover:text-white transition-all font-semibold flex items-center gap-1.5 whitespace-nowrap shrink-0">
                         <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
                         </svg>
-                        <span>Canva Portfolio ↗</span>
+                        <span>Canva ↗</span>
                     </a>
 
+                    @if ($pCvUrl)
+                        <a href="{{ $pCvUrl }}" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition-all font-semibold flex items-center gap-1.5 whitespace-nowrap shrink-0 shadow-sm">
+                            <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                            <span>Download CV</span>
+                        </a>
+                    @endif
+
                     @auth
-                        <a href="{{ route('admin.dashboard') }}" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold whitespace-nowrap shrink-0 transition-colors">
+                        <a href="{{ route('admin.dashboard') }}" class="px-3 py-1.5 rounded-lg bg-slate-800 dark:bg-slate-700 hover:bg-slate-700 dark:hover:bg-slate-600 text-white font-semibold whitespace-nowrap shrink-0 transition-colors">
                             Dashboard
                         </a>
                     @endauth
@@ -265,8 +275,13 @@
                 <a @click="mobileMenuOpen = false" href="{{ $pPortfolio }}" target="_blank" rel="noopener noreferrer" class="block text-center py-2.5 rounded-lg border border-emerald-600 dark:border-emerald-400 text-emerald-600 dark:text-emerald-400 font-semibold">
                     📂 View Canva Portfolio ↗
                 </a>
+                @if ($pCvUrl)
+                    <a @click="mobileMenuOpen = false" href="{{ $pCvUrl }}" class="block text-center py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold">
+                        📄 Download CV (PDF) ↓
+                    </a>
+                @endif
                 @auth
-                    <a @click="mobileMenuOpen = false" href="{{ route('admin.dashboard') }}" class="block text-center py-2.5 rounded-lg bg-emerald-600 text-white font-semibold">
+                    <a @click="mobileMenuOpen = false" href="{{ route('admin.dashboard') }}" class="block text-center py-2.5 rounded-lg bg-slate-800 dark:bg-slate-700 text-white font-semibold">
                         Admin Dashboard
                     </a>
                 @endauth
