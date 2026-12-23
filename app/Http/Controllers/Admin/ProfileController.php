@@ -52,6 +52,7 @@ class ProfileController extends Controller
             'education_gpa' => ['nullable', 'string', 'max:50'],
             'education_final_project' => ['nullable', 'string', 'max:1000'],
             'avatar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:3072'],
+            'cv' => ['nullable', 'file', 'mimes:pdf', 'max:5120'],
         ]);
 
         $setting = PortfolioSetting::firstOrFail();
@@ -77,7 +78,20 @@ class ProfileController extends Controller
             $validated['avatar_path'] = $request->file('avatar')->store('uploads/avatars', 'public');
         }
 
-        unset($validated['avatar']);
+        if ($request->boolean('remove_cv') && ! empty($setting->cv_path)) {
+            Storage::disk('public')->delete($setting->cv_path);
+            $validated['cv_path'] = null;
+        }
+
+        if ($request->hasFile('cv')) {
+            if (! empty($setting->cv_path)) {
+                Storage::disk('public')->delete($setting->cv_path);
+            }
+
+            $validated['cv_path'] = $request->file('cv')->store('uploads/cv', 'public');
+        }
+
+        unset($validated['avatar'], $validated['cv']);
 
         $setting->update($validated);
 

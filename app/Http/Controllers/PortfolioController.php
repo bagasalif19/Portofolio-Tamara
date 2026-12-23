@@ -12,7 +12,10 @@ use App\Models\PortfolioSetting;
 use App\Models\Project;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class PortfolioController extends Controller
 {
@@ -38,6 +41,7 @@ class PortfolioController extends Controller
             'linkedin' => $setting?->linkedin ?? 'https://www.linkedin.com/in/tamarahu',
             'portfolio' => $setting?->portfolio_url ?? 'https://canva.link/portofolio-tamara-hanum-u',
             'resume' => $setting?->resume_url ?? $setting?->portfolio_url ?? 'https://canva.link/portofolio-tamara-hanum-u',
+            'cv_url' => ! empty($setting?->cv_path) ? route('portfolio.cv') : null,
             'avatar' => $setting ? $setting->avatarUrl() : asset('images/tamara_portrait.jpg'),
             'degree_badge' => $setting?->degree_badge ?? '',
             'footer_subtitle' => $setting?->footer_subtitle ?? 'Industrial Engineering & Operations Specialist · UII Alumna · Temanggung, Central Java, Indonesia',
@@ -130,6 +134,25 @@ class PortfolioController extends Controller
             'certifications',
             'organizations'
         ));
+    }
+
+    /**
+     * Download the uploaded CV PDF file.
+     */
+    public function downloadCv(): StreamedResponse
+    {
+        $setting = PortfolioSetting::first();
+
+        if (empty($setting?->cv_path) || ! Storage::disk('public')->exists($setting->cv_path)) {
+            abort(404);
+        }
+
+        $slugName = Str::slug($setting->short_name ?: 'Portfolio');
+        $downloadName = 'CV-'.($slugName !== '' ? $slugName : 'Resume').'.pdf';
+
+        return Storage::disk('public')->download($setting->cv_path, $downloadName, [
+            'Content-Type' => 'application/pdf',
+        ]);
     }
 
     /**

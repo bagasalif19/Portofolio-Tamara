@@ -111,6 +111,32 @@
                     <input type="text" name="footer_subtitle" value="{{ old('footer_subtitle', $setting->footer_subtitle) }}"
                            class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500">
                 </div>
+
+                <!-- CV PDF Upload -->
+                <div class="sm:col-span-2 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <label class="block font-semibold text-slate-700 dark:text-slate-300">Curriculum Vitae / Resume (PDF)</label>
+                            <p class="text-[11px] text-slate-400">PDF only, max 5MB. When uploaded, a "Download CV (PDF)" button appears on your portfolio.</p>
+                        </div>
+                        @if ($setting->cv_path)
+                            <a href="{{ route('portfolio.cv') }}" target="_blank" rel="noopener noreferrer"
+                               class="px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 font-semibold hover:underline">
+                                📄 Download Current CV ↓
+                            </a>
+                        @endif
+                    </div>
+
+                    <input type="file" name="cv" accept="application/pdf,.pdf"
+                           class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 dark:file:bg-emerald-950 dark:file:text-emerald-300">
+
+                    @if ($setting->cv_path)
+                        <label class="inline-flex items-center gap-2 text-slate-500 dark:text-slate-400 cursor-pointer pt-1">
+                            <input type="checkbox" name="remove_cv" value="1" class="rounded border-slate-300 text-red-600">
+                            <span>Remove uploaded CV PDF</span>
+                        </label>
+                    @endif
+                </div>
             </div>
         </div>
 

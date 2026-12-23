@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Route;
 
 // Public Portfolio Routes
 Route::get('/', [PortfolioController::class, 'index'])->name('portfolio.index');
+Route::get('/cv', [PortfolioController::class, 'downloadCv'])->name('portfolio.cv');
 Route::post('/contact', [PortfolioController::class, 'storeContact'])->name('portfolio.contact');
 
 // Authentication Routes (Single-owner login only, no public registration)

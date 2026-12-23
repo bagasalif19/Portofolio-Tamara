@@ -27,6 +27,7 @@ class PortfolioSetting extends Model
         'linkedin',
         'portfolio_url',
         'resume_url',
+        'cv_path',
         'avatar_path',
         'degree_badge',
         'footer_subtitle',

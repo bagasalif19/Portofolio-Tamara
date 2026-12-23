@@ -48,6 +48,14 @@
                             </svg>
                             <span>Canva Portfolio ↗</span>
                         </a>
+                        @if (!empty($profile['cv_url']))
+                            <a href="{{ $profile['cv_url'] }}" class="px-5 py-2.5 rounded-lg border border-emerald-600 dark:border-emerald-400 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600 hover:text-white dark:hover:bg-emerald-500 dark:hover:text-white font-mono text-xs font-semibold shadow-sm transition-all flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                                <span>Download CV (PDF)</span>
+                            </a>
+                        @endif
                         <a href="#projects" class="px-5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-emerald-500 dark:hover:border-emerald-500 text-slate-700 dark:text-slate-200 font-mono text-xs font-medium transition-all flex items-center gap-2">
                             <span>Explore Projects</span>
                             <span>↓</span>
@@ -442,6 +450,21 @@
                                 View Portfolio ↗
                             </a>
                         </div>
+
+                        @if (!empty($profile['cv_url']))
+                            <!-- CV PDF Download -->
+                            <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                                <div>
+                                    <p class="text-[10px] text-slate-400 uppercase">Curriculum Vitae</p>
+                                    <a href="{{ $profile['cv_url'] }}" class="font-semibold text-slate-900 dark:text-white hover:text-emerald-500">
+                                        Official Resume (PDF)
+                                    </a>
+                                </div>
+                                <a href="{{ $profile['cv_url'] }}" class="text-emerald-600 dark:text-emerald-400 text-xs hover:underline">
+                                    Download PDF ↓
+                                </a>
+                            </div>
+                        @endif
 
                         <!-- Location -->
                         <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between">

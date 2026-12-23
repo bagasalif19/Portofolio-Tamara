@@ -274,4 +274,58 @@ class AdminDashboardTest extends TestCase
 
         $this->assertTrue(Hash::check('NewSecurePass2026!', $this->owner->fresh()->password));
     }
+
+    public function test_owner_can_upload_download_and_remove_cv_pdf(): void
+    {
+        Storage::fake('public');
+
+        $this->get(route('portfolio.cv'))->assertNotFound();
+
+        $invalidFile = UploadedFile::fake()->create('resume.txt', 10, 'text/plain');
+        $this->actingAs($this->owner)
+            ->put(route('admin.profile.update'), [
+                'name' => 'Tamara Hanum Ulinnuha, S.T.',
+                'short_name' => 'Tamara Hanum',
+                'role' => 'Industrial Engineer',
+                'cv' => $invalidFile,
+            ])
+            ->assertSessionHasErrors('cv');
+
+        $pdf = UploadedFile::fake()->create('tamara-cv.pdf', 120, 'application/pdf');
+        $this->actingAs($this->owner)
+            ->put(route('admin.profile.update'), [
+                'name' => 'Tamara Hanum Ulinnuha, S.T.',
+                'short_name' => 'Tamara Hanum',
+                'role' => 'Industrial Engineer',
+                'cv' => $pdf,
+            ])
+            ->assertRedirect(route('admin.profile.edit'));
+
+        $setting = PortfolioSetting::firstOrFail();
+        $this->assertNotNull($setting->cv_path);
+        Storage::disk('public')->assertExists($setting->cv_path);
+
+        $this->get(route('portfolio.index'))
+            ->assertOk()
+            ->assertSee('Download CV (PDF)');
+
+        $this->get(route('portfolio.cv'))
+            ->assertOk()
+            ->assertDownload('CV-tamara-hanum.pdf');
+
+        $oldPath = $setting->cv_path;
+
+        $this->actingAs($this->owner)
+            ->put(route('admin.profile.update'), [
+                'name' => 'Tamara Hanum Ulinnuha, S.T.',
+                'short_name' => 'Tamara Hanum',
+                'role' => 'Industrial Engineer',
+                'remove_cv' => '1',
+            ])
+            ->assertRedirect(route('admin.profile.edit'));
+
+        $this->assertNull($setting->fresh()->cv_path);
+        Storage::disk('public')->assertMissing($oldPath);
+        $this->get(route('portfolio.cv'))->assertNotFound();
+    }
 }
